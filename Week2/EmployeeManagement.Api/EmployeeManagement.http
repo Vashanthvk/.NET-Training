@@ -1,0 +1,102 @@
+@host = http://localhost:5080
+@readerToken = {{$dotenv EMPLOYEE_READER_TOKEN}}
+@managerToken = {{$dotenv EMPLOYEE_MANAGER_TOKEN}}
+
+### No token (401 Unauthorized)
+GET {{host}}/api/authorization-demo/read
+Accept: application/json
+
+### Reader token can access read endpoint (200 OK)
+GET {{host}}/api/authorization-demo/read
+Authorization: Bearer {{readerToken}}
+Accept: application/json
+
+### Reader token cannot access manager endpoint (403 Forbidden)
+GET {{host}}/api/authorization-demo/manage
+Authorization: Bearer {{readerToken}}
+Accept: application/json
+
+### Manager token can access manager endpoint (200 OK)
+GET {{host}}/api/authorization-demo/manage
+Authorization: Bearer {{managerToken}}
+Accept: application/json
+
+### Get all employees (200)
+GET {{host}}/api/employees?page=1&pageSize=10&sortBy=id
+Authorization: Bearer {{readerToken}}
+Accept: application/json
+
+### Filter, sort, and page employees (200)
+GET {{host}}/api/employees?departmentId=1&minimumSalary=40000&sortBy=salary&descending=true&page=1&pageSize=10
+Authorization: Bearer {{readerToken}}
+Accept: application/json
+
+### Invalid query values (400)
+GET {{host}}/api/employees?page=0&pageSize=101&sortBy=unknown
+Authorization: Bearer {{readerToken}}
+Accept: application/json
+
+### Create employee (201)
+POST {{host}}/api/employees
+Authorization: Bearer {{managerToken}}
+Content-Type: application/json
+
+{
+  "id": 101,
+  "name": "Arun",
+  "departmentId": 1,
+  "salary": 50000
+}
+
+### Create employee with invalid values (400)
+POST {{host}}/api/employees
+Authorization: Bearer {{managerToken}}
+Content-Type: application/json
+
+{
+  "id": 0,
+  "name": "",
+  "departmentId": 1,
+  "salary": -10
+}
+
+### Create the same employee ID again (409, after the first create)
+POST {{host}}/api/employees
+Authorization: Bearer {{managerToken}}
+Content-Type: application/json
+
+{
+  "id": 101,
+  "name": "Arun",
+  "departmentId": 1,
+  "salary": 50000
+}
+
+### Get employee 101 (200, after the first create)
+GET {{host}}/api/employees/101
+Authorization: Bearer {{readerToken}}
+Accept: application/json
+
+### Get an unknown employee (404)
+GET {{host}}/api/employees/9999
+Authorization: Bearer {{readerToken}}
+Accept: application/json
+
+### Update employee 101 (204, after the first create)
+PUT {{host}}/api/employees/101
+Authorization: Bearer {{managerToken}}
+Content-Type: application/json
+
+{
+  "name": "Arun",
+  "departmentId": 1,
+  "salary": 55000
+}
+
+### Delete employee 101 (204, after the first create)
+DELETE {{host}}/api/employees/101
+Authorization: Bearer {{managerToken}}
+
+### Delete an unknown employee (404)
+DELETE {{host}}/api/employees/9999
+Authorization: Bearer {{managerToken}}

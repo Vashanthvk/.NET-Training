@@ -8,6 +8,7 @@ using EmployeeDepartmentManagement.Models.Services;
 class Program
 {
     static IEmployeeService employeeService = new EmployeeService();
+    static int departmentId = 1;
 
     static void Main()
     {
@@ -66,7 +67,6 @@ class Program
                 case 8:
                     LinqExercises.Run(employeeService);
                     break;
-                
                 default:
                     Console.WriteLine("Invalid choice.");
                     break;
@@ -120,7 +120,7 @@ class Program
 
         try
         {
-            Department employeeDepartment = new Department(1, department);
+            Department employeeDepartment = new Department(departmentId++, department);
 
             Employee employee = new Employee(
                 id,

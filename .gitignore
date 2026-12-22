@@ -36,8 +36,10 @@ ScaffoldingReadMe.txt
 # NuGet Symbol Packages
 *.snupkg
 
-# dotenv environment variables file
+# Local dotenv files; allow a non-secret template to be committed.
 .env
+.env.*
+!.env.example
 
 # Others
 ~$*
