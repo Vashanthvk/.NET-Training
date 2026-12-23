@@ -23,6 +23,7 @@ builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
+app.UseStaticFiles();
 app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseExceptionHandler();
 app.UseAuthentication();
@@ -31,8 +32,18 @@ app.UseAuthorization();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapGet("/swagger", () => Results.Redirect("/swagger/index.html"));
 }
 
 app.MapControllers();
 
+app.Logger.LogInformation(
+    "Application started. ApplicationName={ApplicationName} Environment={Environment}",
+    builder.Configuration["Application:Name"] ?? "Employee Management API",
+    app.Environment.EnvironmentName);
+
 app.Run();
+
+public partial class Program
+{
+}

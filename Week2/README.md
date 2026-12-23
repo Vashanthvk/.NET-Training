@@ -144,6 +144,10 @@ The API listens at `http://localhost:5080`. The OpenAPI specification is availab
 
 `http://localhost:5080/openapi/v1.json`
 
+Swagger UI is available at:
+
+`http://localhost:5080/swagger/index.html`
+
 Database-backed requests require PostgreSQL to be running, the database to exist, and `.env` to contain a valid connection string.
 
 ## 5. Run unit tests
